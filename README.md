@@ -46,3 +46,7 @@ No npm install, build command, or framework is required.
 - Browser shortcuts (such as `Ctrl+C` or `Ctrl+R`) are not intercepted.
 - Click any history entry to reuse its result.
 - History and mode/angle preferences are stored only in the current browser using `localStorage`.
+
+## Live Demo
+
+Visit CALCÉ: https://anushkaa22.github.io/CodeAlpha_Calculator/
