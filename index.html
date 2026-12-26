@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CALCE — A clean, keyboard-ready standard and scientific calculator." />
+  <title>CALCE — Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="CALCE home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-copy">
+          <strong>CALCE</strong>
+          <small>CALCULATOR</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <div class="mode-switch" id="modeSwitch" role="group" aria-label="Calculator mode">
+          <button type="button" class="mode-option" data-mode="standard" aria-pressed="false">Standard</button>
+          <button type="button" class="mode-option is-active" data-mode="scientific" aria-pressed="true">Scientific</button>
+        </div>
+        <div class="topbar-note"><span class="status-dot"></span> Keyboard ready</div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="calculator-panel" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CALCULATOR</p>
+            <h1 id="calculator-title">Scientific Calculator</h1>
+          </div>
+        </div>
+
+        <div class="display-card" aria-live="polite">
+          <div class="display-meta">
+            <div class="display-status">
+              <span id="memoryLabel">Ready</span>
+              <span class="memory-badge" id="memoryBadge" hidden>M</span>
+            </div>
+            <div class="display-actions">
+              <div class="angle-toggle" id="angleToggle" role="group" aria-label="Angle unit">
+                <button type="button" class="angle-option is-active" data-angle="DEG" aria-pressed="true">DEG</button>
+                <button type="button" class="angle-option" data-angle="RAD" aria-pressed="false">RAD</button>
+              </div>
+              <button class="copy-button" id="copyButton" type="button" aria-label="Copy current result" title="Copy result">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h10v10H9z"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+          <div class="expression-display" id="expressionDisplay">&nbsp;</div>
+          <div class="result-row">
+            <span class="result-value" id="resultDisplay">0</span>
+            <span class="result-caret" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="scientific-deck" id="scientificDeck" aria-label="Scientific functions">
+          <button class="key key-function" data-insert="sin(" type="button">sin</button>
+          <button class="key key-function" data-insert="cos(" type="button">cos</button>
+          <button class="key key-function" data-insert="tan(" type="button">tan</button>
+          <button class="key key-function" data-insert="(" type="button">(</button>
+          <button class="key key-function" data-insert=")" type="button">)</button>
+
+          <button class="key key-function" data-insert="asin(" type="button">sin⁻¹</button>
+          <button class="key key-function" data-insert="acos(" type="button">cos⁻¹</button>
+          <button class="key key-function" data-insert="atan(" type="button">tan⁻¹</button>
+          <button class="key key-function" data-action="power" type="button">xʸ</button>
+          <button class="key key-function" data-action="nroot" type="button">ⁿ√x</button>
+
+          <button class="key key-function" data-insert="sinh(" type="button">sinh</button>
+          <button class="key key-function" data-insert="cosh(" type="button">cosh</button>
+          <button class="key key-function" data-insert="tanh(" type="button">tanh</button>
+          <button class="key key-function" data-insert="sqrt(" type="button">√x</button>
+          <button class="key key-function" data-insert="cbrt(" type="button">∛x</button>
+
+          <button class="key key-function" data-insert="ln(" type="button">ln</button>
+          <button class="key key-function" data-insert="log(" type="button">log</button>
+          <button class="key key-function" data-insert="10^(" type="button">10ˣ</button>
+          <button class="key key-function" data-insert="e^(" type="button">eˣ</button>
+          <button class="key key-function" data-action="square" type="button">x²</button>
+
+          <button class="key key-function" data-action="reciprocal" type="button">1/x</button>
+          <button class="key key-function" data-insert="abs(" type="button">|x|</button>
+          <button class="key key-function" data-action="factorial" type="button">n!</button>
+          <button class="key key-function" data-insert="π" type="button" aria-label="Pi">π</button>
+          <button class="key key-function" data-insert="e" type="button" aria-label="Euler's number">e</button>
+
+          <button class="key key-memory" data-action="memory-clear" type="button">MC</button>
+          <button class="key key-memory" data-action="memory-recall" type="button">MR</button>
+          <button class="key key-memory" data-action="memory-add" type="button">M+</button>
+          <button class="key key-memory" data-action="memory-subtract" type="button">M−</button>
+          <button class="key key-memory" data-action="ans" type="button">ANS</button>
+        </div>
+
+        <div class="keypad" id="keypad" aria-label="Calculator keypad">
+          <button class="key key-control" data-action="clear" type="button">AC</button>
+          <button class="key key-control" data-action="delete" type="button">DEL</button>
+          <button class="key key-control" data-action="percent" type="button">%</button>
+          <button class="key key-operator" data-value="/" type="button" aria-label="Divide">÷</button>
+
+          <button class="key" data-value="7" type="button">7</button>
+          <button class="key" data-value="8" type="button">8</button>
+          <button class="key" data-value="9" type="button">9</button>
+          <button class="key key-operator" data-value="*" type="button" aria-label="Multiply">×</button>
+
+          <button class="key" data-value="4" type="button">4</button>
+          <button class="key" data-value="5" type="button">5</button>
+          <button class="key" data-value="6" type="button">6</button>
+          <button class="key key-operator" data-value="-" type="button" aria-label="Subtract">−</button>
+
+          <button class="key" data-value="1" type="button">1</button>
+          <button class="key" data-value="2" type="button">2</button>
+          <button class="key" data-value="3" type="button">3</button>
+          <button class="key key-operator" data-value="+" type="button" aria-label="Add">+</button>
+
+          <button class="key key-control" data-action="toggle-sign" type="button">+/−</button>
+          <button class="key" data-value="0" type="button">0</button>
+          <button class="key" data-action="decimal" type="button">.</button>
+          <button class="key key-equals" data-action="equals" type="button">=</button>
+        </div>
+        <p class="keyboard-hint">Keyboard input supported · <kbd>Enter</kbd> to calculate</p>
+      </section>
+
+      <aside class="history-panel" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HISTORY</p>
+            <h2 id="history-title">Calculation History</h2>
+          </div>
+        </div>
+        <div class="history-toolbar">
+          <span id="historyCount">0 calculations</span>
+          <button class="clear-history" id="clearHistory" type="button">Clear history</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon" aria-hidden="true">+</div>
+            <strong>No calculations yet.</strong>
+            <p>Completed calculations appear here.</p>
+          </div>
+        </div>
+        <div class="history-footer"><span class="footer-rule"></span><span>Stored locally in your browser</span></div>
+      </aside>
+    </div>
+    <footer class="app-footer"><span>© 2026 CALCE</span><span>On-screen keypad &amp; keyboard input</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
